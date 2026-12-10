@@ -2,9 +2,235 @@
 
 
 \section{Related Works}\label{sec:related-works}
-These are some works we mention.
-These include for example~\cite{kibbaka} and~\cite{article}.
-May include subsections.
+
+\subsection{Multiview 3D Reconstruction}\label{subsec:3d-reconstruction}
+
+\subsubsection{Classical Multiview 3D Reconstruction}\label{subsubsec:classical-3d}
+Classical 3D reconstruction methods typically rely on a multi-stage pipeline that estimates camera poses and reconstructs scene geometry from multiple images.
+A common approach consists of feature detection and matching, geometric verification, Structure-from-Motion (SfM)\cite{schoenberger2016sfm},
+and dense Multi-View Stereo (MVS)\cite{mvs, schoenberger2016mvs} reconstruction.
+These methods estimate geometric features from neighboring images and based on this knowledge, they estimate the three-dimensional structure of a scene.
+
+Local feature detection and description play an important role in establishing correspondences between images.
+One of the most influential methods is the Scale-Invariant Feature Transform (SIFT), introduced by Lowe\cite{lowe2004sift}.
+SIFT detects distinctive keypoints and computes descriptors that are robust to scale and rotation,
+making it suitable for matching images captured from different viewpoints.
+Another widely used method is ORB, proposed by Rublee et al. \cite{orb},
+which combines oriented FAST keypoint detection\cite{fast} with rotated BRIEF descriptors\cite{brief}.
+ORB provides a computationally efficient alternative to SIFT, particularly in applications where processing speed is important.
+
+The correspondences obtained from the feature matching are then used to estimate the relative geometry between images.
+During the matching process, we may produce outliers.
+Incorrect correspondences can skew the results and produce more inaccuracies down the line.
+Random Sample Consensus (RANSAC), introduced by Fischler and Bolles\cite{ransac},
+is a robust estimation technique frequently used to reject outliers and estimate geometric models such as the fundamental or essential matrix.
+This step is essential for obtaining reliable camera poses and consistent image correspondences.
+
+Structure-from-Motion (SfM) is responsible for recovering camera poses and a sparse representation of the scene from a collection of overlapping images.
+Schönberger and Frahm\cite{schoenberger2016sfm} introduced an improved SfM pipeline that addresses challenges associated with large-scale and unordered image collections.
+Their method incorporates robust camera registration, triangulation, and bundle adjustment\cite{bundle_adjustment} to jointly refine camera parameters and three-dimensional point positions.
+COLMAP, which implements this approach, has become a widely used framework for sparse 3D reconstruction and camera pose estimation.
+Its library has also been extended to include dense reconstruction and fusion, mesh creation and other keypoint detection algorithms other than SIFT\@.
+
+As we mentioned before SfM is sparse and does not recover the complete scene geometry.
+Dense reconstruction is commonly performed using Multi-View Stereo (MVS), which estimates dense surface information from multiple calibrated images.
+Furukawa and Ponce\cite{mvs} proposed an accurate and robust MVS method based on the reconstruction and expansion of surface patches.
+Schönberger et al. \cite{schoenberger2016mvs} introduced a pixelwise view selection approach for unstructured multi-view stereo,
+improving the selection of suitable source images for depth estimation.
+This method forms an important component of COLMAP's dense reconstruction pipeline.
+
+Despite their effectiveness, classical reconstruction methods depend heavily on the availability of reliable local features and sufficient image overlap.
+COLMAP for example also accepts camera intrinsics to aid with the 3D reconstruction.
+Their performance may deteriorate in scenes with low texture, repetitive patterns, large viewpoint changes, or challenging illumination conditions.
+Another limitation of these classical models is, that they are not fast enough for realtime reconstruction.
+Real-time reconstruction is something very useful in industrial conditions.
+These limitations have motivated the development of learned feature matching and correspondence estimation methods,
+which aim to improve matching robustness, speed and facilitate reconstruction under more challenging conditions.
+
+\subsubsection{Learning-Based Feature Detection and Matching}\label{subsubsec:lb-feat-det-mat}
+Recent advances in deep learning have led to the development of learned feature detectors and matching methods that improve the robustness and speed of image correspondence estimation.
+These methods still make up a multistep pipeline like classical methods,
+but unlike classical approaches, which rely on hand-crafted descriptors and predefined matching criteria,
+learned methods use neural networks to establish correspondences based more on contextual information.
+These methods can be broadly divided into learned local feature extraction, learned local feature matching, and dense correspondence estimation.
+
+First we will discuss local feature extraction, as it is the first step of a reconstruction pipeline.
+SuperPoint, introduced by DeTone et al. \cite{detone2018superpoint}, is a learned local feature detector and descriptor designed for robust image matching.
+It jointly detects interest points and computes their corresponding descriptors using a convolutional neural network.
+SuperPoint employs a self-supervised training strategy based on synthetic homographies,
+enabling it to learn repeatable keypoints and informative descriptors without requiring manually annotated feature locations.
+The resulting features can be used in place of classical descriptors such as SIFT and serve as input to subsequent feature matching methods.
+
+%cite optimal transport problem
+When moving to learned local feature matchers, the first one worth mentioning is SuperGlue, as it as the most commomly used feature matcher with SuperPoint.
+SuperGlue\cite{sarlin2020superglue} introduces a neural network for matching two sets of local features.
+It uses graph neural networks and attention mechanisms to incorporate contextual information from both images,
+allowing the model to jointly establish correspondences and identify unmatched keypoints.
+The matching process is formulated as an optimal transport problem, providing a principled way to assign correspondences while accounting for non-matchable features.
+
+LoFTR\cite{sun2021loftr} takes a different approach by eliminating the need for an explicit keypoint detector.
+Instead, it extracts dense feature representations and uses transformer-based self-attention and cross-attention to establish correspondences between image pairs.
+Matching is performed at a coarse resolution and subsequently refined to obtain accurate correspondences.
+This detector-free formulation allows LoFTR to establish matches in regions where traditional keypoint detectors may provide insufficient features,
+particularly in scenes with low resolution or smoother textures with less detectable detail.
+
+LightGlue\cite{lindenberger2023lightglue} further improves the efficiency of learned local feature matching.
+It uses a transformer-based architecture to match local features extracted by detectors such as SuperPoint, SIFT, or DISK\cite{tyszkiewicz2020disk}.
+In contrast to SuperGlue, LightGlue incorporates adaptive computation, allowing the network to terminate processing early for image pairs that are easier to match.
+This reduces computational requirements while maintaining competitive matching accuracy, making it suitable for applications such as Structure-from-Motion and visual localization.
+
+While sparse feature matching establishes correspondences between selected keypoints,
+learned dense correspondence matching methods aim to estimate correspondences over a much larger set of image locations.
+These approaches provide richer geometric information and can be particularly useful in scenes where sparse keypoints are difficult to detect reliably.
+
+RoMa\cite{Edstedt_2024roma} introduces a robust dense feature matching approach that combines dense feature representations with a transformer-based matching architecture.
+The method predicts correspondences and their associated confidence estimates, enabling robust matching under significant viewpoint and appearance changes.
+By producing dense correspondences, RoMa provides an alternative to sparse local feature matching methods and can be used for geometric estimation and 3D reconstruction.
+
+More recently, LoMa\cite{nordstrom2026loma} revisits learned local feature matching from a data-driven perspective.
+The method focuses on improving correspondence estimation through larger and more diverse training data, increased model capacity, and modern training strategies.
+LoMa demonstrates substantial improvements in challenging image matching scenarios,
+particularly where existing benchmarks and methods struggle with large viewpoint changes or difficult visual conditions.
+Its results highlight the importance of both model architecture and training data in improving the reliability of learned correspondences.
+
+Overall, learned feature detection and matching methods provide more flexible and robust alternatives to classical hand-crafted approaches.
+By improving the quality and quantity of image correspondences,
+they can support more reliable geometric estimation and serve as important components in modern 3D reconstruction pipelines.
+We get much denser feature maps and match denser matches allowing for better 3D reconstruction at lower amount of input images.
+With the classical feature matchers and extractors and even the non-dense learned methods, the results are quite sparse, making 3D reconstructions difficult.
+Overall, using learned features has drastically improved the reconstruction efficiency, yet it still, to some extent, lacks in the real-time department.
+
+\subsubsection{Modern Multiview 3D Reconstruction Models}\label{subsubsec:modern-3d}
+Recent developments in deep learning have introduced a new generation of 3D reconstruction methods that directly infer scene geometry from images.
+Unlike traditional SfM and MVS pipelines, which rely on explicit feature correspondence estimation, camera calibration, triangulation,
+and geometric optimization, these approaches learn to predict 3D representations using large-scale training data.
+Depending on the architecture, their outputs may include dense point maps, depth maps, camera parameters, and confidence estimates.
+This enables multiple geometric estimation tasks to be addressed within a unified neural network.
+
+One of the important steps in this direction was DUSt3R\cite{dust3r_cvpr24}, which introduced a regression-based approach to dense and unconstrained stereo reconstruction.
+Instead of requiring known camera intrinsics and extrinsics, DUSt3R predicts 3D point maps directly from pairs of images using a transformer-based architecture.
+Each image is represented in a shared coordinate system,
+allowing the network to establish geometric relationships without explicitly computing traditional feature correspondences or camera parameters beforehand.
+For collections containing more than two images, a global alignment procedure combines pairwise predictions into a consistent reconstruction.
+The approach provides not only dense 3D geometry but also enables the recovery of camera parameters, depth information, and pixel correspondences.
+
+Building upon the DUSt3R framework, subsequent methods have explored improvements in reconstruction quality, flexibility, and scalability.
+Pow3R\cite{pow3r_cvpr25} extends this approach by allowing additional geometric information to be incorporated during inference.
+In addition to RGB images, the model can utilize available camera intrinsics, relative camera poses, and sparse or dense depth measurements.
+These auxiliary inputs act as priors that guide the reconstruction process, improving geometric predictions when additional information is available.
+Pow3R is trained with different combinations of input modalities, allowing it to operate under varying levels of prior information.
+This also enables capabilities such as high-resolution reconstruction and point-cloud completion.
+Same as DUSt3R, Pow3R is still a pairwise model and to accept more input views at utilizes BA as a postprocessing step.
+
+There were several other models built upon DUSt3R\@.
+MASt3R\cite{leroy2024mast3r} builds upon DUSt3R, adding a dense local feature head and a matching objective to improve the accuracy of image correspondences.
+It retains DUSt3R's geometric reasoning while introducing an efficient reciprocal matching strategy.
+MASt3R-SfM\cite{duisterhof2025mastrsfm} uses the geometric predictions and matching capabilities of MASt3R to construct a complete Structure-from-Motion pipeline.
+It addresses the limitations of pairwise reconstruction by introducing an efficient global alignment strategy and image retrieval mechanism.
+Unlike DUSt3R, which requires a separate global alignment procedure for larger image collections,
+MASt3R-SfM provides an integrated solution for recovering camera poses and 3D geometry from unconstrained image collections.
+Spann3R\cite{wang20243d} extends the DUSt3R paradigm towards incremental reconstruction, rather than predicting independent point maps for image pairs and subsequently aligning them,
+It maintains an external spatial memory containing previously reconstructed scene information.
+Each incoming image queries this memory to predict its geometry directly in a shared global coordinate system.
+This removes the need for optimization-based global alignment during inference and enables efficient reconstruction of sequential image collections.
+MUSt3R\cite{must3r_cvpr25} takes a different approach to the scalability limitations of DUSt3R\@.
+Instead of processing images as independent pairs, it extends the architecture to jointly process multiple views and predict their 3D structure in a common coordinate system.
+The architecture incorporates a multi-layer memory mechanism that stores information from previously processed views.
+This allows the model to handle larger image collections efficiently.
+
+A further development towards general-purpose multi-view reconstruction is represented by VGGT (Visual Geometry Grounded Transformer)\cite{wang2025vggt}.
+Rather than reconstructing scenes through independent image pairs followed by global alignment,
+VGGT processes a collection of images jointly using a transformer architecture with alternating frame-wise and global attention.
+This approach is in some ways quite similar to MUSt3R and using a transformer allows it to process inputs faster and more accurately.
+From a single forward pass, it predicts several geometric properties, including camera intrinsics and extrinsics, dense depth maps, 3D point maps, and point-tracking features.
+This unified prediction framework enables VGGT to address multiple visual geometry tasks, including camera pose estimation, multi-view depth estimation,
+dense point-cloud reconstruction, and point tracking.
+An important characteristic of the method is its ability to process a variable number of input views without
+requiring conventional iterative reconstruction as a mandatory inference step.
+
+Another approach to feed-forward visual geometry estimation is introduced by $\pi^3$ (Pi3), presented by Wang et al.\cite{wang2025pi}
+The method addresses a limitation of reference-view-based reconstruction architectures by introducing a permutation-equivariant network that
+does not depend on selecting a fixed reference image.
+It predicts affine-invariant camera poses and scale-invariant local point maps from an unordered collection of images.
+The reconstruction is designed to remain consistent under changes in input image ordering,
+reducing the dependence on an arbitrary reference-view selection as an incorrectly chosen reference view can affect the accuracy of the reconstruction.
+The subsequent Pi3X\cite{wang2025pi} variant extends the original model with additional capabilities, including improved point-map prediction,
+more reliable confidence estimation, and optional conditioning on camera poses, intrinsics, and depth information.
+It also introduces support for approximate metric-scale reconstruction.
+
+Moving towards more general and metric-aware reconstruction, MapAnything\cite{keetha2026mapanything} proposes a unified feed-forward framework for a wide range of 3D vision tasks.
+The model accepts one or more images together with optional geometric inputs, such as camera calibration, camera poses, depth maps, or partial reconstructions.
+Its architecture directly predicts a factored representation of scene geometry, consisting of depth maps, local ray maps, camera poses, and a metric scale factor.
+This representation allows the model to recover globally consistent metric geometry while supporting different reconstruction scenarios within a single framework.
+
+More recently, Depth Anything 3 (DA3)\cite{depthanything3} introduced another approach to recovering consistent 3D geometry from arbitrary collections of images.
+The method predicts spatially consistent geometric information using a relatively simple DINOv2-based transformer architecture and a unified depth-ray prediction formulation.
+It uses a teacher-student training strategy to improve geometric generalization and supports tasks including camera pose estimation, multi-view depth estimation,
+and 3D reconstruction.
+By demonstrating that consistent multi-view geometry can be recovered without specialized architectural components for each prediction task,
+DA3 further explores the potential of general-purpose visual geometry models.
+
+Overall, these methods demonstrate a transition from traditional multi-stage reconstruction pipelines towards real-time learned models
+capable of directly predicting scene geometry from multiple image views.
+While approaches such as DUSt3R and Pow3R establish a foundation for unconstrained pairwise reconstruction,
+VGGT and Pi3 explore joint multi-view processing and feed-forward geometric estimation.
+More recent methods, including MapAnything and Depth Anything 3, further investigate flexible input modalities, metric reconstruction,
+and generalization across different 3D vision tasks.
+Despite their progress, differences in coordinate systems, scale recovery, camera parameter estimation,
+and reconstruction consistency, especially on transparent or shiny objects, remain important considerations when comparing these approaches.
+
+\subsection{Robotic Picking}\label{subsec:robots}
+
+
+\subsection{Synthetic Data Generation}\label{subsec:synth-data}
+
+Synthetic data generation has become an important approach to obtaining large-scale, accurately annotated datasets for computer vision and 3D reconstruction.
+Compared with collecting and manually annotating real-world images, synthetic data offers greater control over object properties, scene configurations, illumination,
+camera parameters, and material appearance.
+It also enables the generation of ground-truth information, such as depth maps, surface normals, segmentation masks, and object geometry,
+which can be difficult to acquire reliably in real-world settings.
+
+Several frameworks have been proposed to automate the generation of synthetic visual data.
+BlenderProc\cite{denninger2019blenderproc} provides a procedural pipeline built around the Blender rendering engine, allowing researchers to create scenes,
+configure materials and lighting, and render images together with corresponding annotations.
+Similarly, Kubric \cite{greff2022kubricscalabledatasetgenerator} is a scalable dataset-generation framework that combines physics-based simulation
+and rendering to produce synthetic scenes with rich ground-truth annotations.
+NViSII \cite{morrical2021nvisii} offers a scriptable, physically based rendering framework designed for generating photorealistic images,
+supporting the creation of controlled visual data under varying scene and illumination conditions.
+These tools provide general-purpose solutions for synthetic data generation and can be adapted to different object categories and computer vision tasks.
+
+More recently, Schulz et al. \cite{article} proposed an automated pipeline for generating 3D datasets of arbitrary objects.
+Their approach uses object representations reconstructed from image captures to facilitate the generation of synthetic views and associated annotations.
+This is particularly relevant to reconstruction tasks involving previously unseen objects, as it reduces the need to manually model each object before producing training data.
+
+Generating synthetic data for transparent and translucent objects presents additional challenges.
+Unlike opaque surfaces, transparent materials transmit and refract light, while also producing reflections and potentially complex interactions with the background.
+Consequently, their appearance may not provide reliable visual cues about the underlying geometry.
+Li et al. \cite{li2020lookingglassneural3d} address this problem in the context of neural 3D reconstruction of transparent shapes.
+Their work uses synthetic renderings of transparent objects under different environments to provide training data with known geometry,
+enabling the study of reconstruction methods for objects whose shape is difficult to infer from conventional images.
+
+Li et al. \cite{li2023inverse} further investigate translucent objects through an inverse-rendering framework that combines physical and neural renderers.
+Their approach considers the interaction between geometry, material properties, and illumination, and uses synthetic data to support the estimation of these factors from images.
+In contrast to methods focused primarily on opaque objects, this work highlights the importance of modeling complex light transport when generating data for translucent materials.
+
+Other work considers the generation of data for estimating geometry through transparent surfaces.
+Wen et al. \cite{wen2025layereddepth} introduce a dataset and method for multi-layer depth estimation,
+addressing scenes in which transparent surfaces reveal objects located behind them.
+Their work combines real and synthetic data to support the prediction of depth at multiple layers,
+providing a related example of how controlled rendering can be used to study visual ambiguities caused by transparency.
+Although its primary objective is multi-layer depth estimation rather than complete 3D object reconstruction,
+it demonstrates the relevance of synthetic data for modeling transparent scenes.
+
+In addition to these approaches, Kubirita and Gajdošech\cite{kibbaka} investigate synthetic dataset rendering using parametrically defined transparent and translucent objects.
+Their work focuses on controlling object properties and material appearance during dataset generation,
+providing a means of producing varied examples of objects with complex optical properties.
+
+Overall, existing synthetic data-generation approaches range from general-purpose rendering frameworks to specialized pipelines for transparent and translucent materials.
+General-purpose tools provide flexible scene construction and annotation capabilities,
+while material-specific methods address the optical effects that make transparent and translucent objects particularly challenging for image-based reconstruction.
+These works motivate the development of automated dataset-generation pipelines that combine controllable object geometry, realistic material properties,
+varied illumination and viewpoints, and accurate ground-truth annotations.
 
 \section{Implementation Problems}\label{sec:implementation-problems}
 Unused engines, ISAAC Sim, \ldots

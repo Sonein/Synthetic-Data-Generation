@@ -1,5 +1,240 @@
 \chapter{Methodology}\label{ch:methodology}
 
+\section{Multiview 3D Reconstruction of Transparent Objects}\label{sec:multiview-3d-reconstruction-of-transparent-objects}
+
+Transparent objects pose a lot of issues for reconstruction models and scanners.
+Due to them being transparent, it is very difficult to estimate depth when transparent objects are present, as well as making it difficult to scan and reconstruct them.
+
+\subsection{Dataset}\label{subsec:dataset}
+%TODO
+
+\subsection{The accuracy of the 3D reconstruction}\label{subsec:using-the-mapanything-repository}
+
+As an initial step, we aim to develop a better understanding of transparent objects,
+the challenges they pose for 3D scanning, and the difficulties associated with their accurate 3D reconstruction.
+Due to the reflective and refractive properties of transparent surfaces, reconstructing their geometry can be particularly challenging for any reconstruction method.
+The idea with the use of multiview models is, that viewing a transparent object from different views could provide enough context for reconstruction.
+
+\subsubsection{Models and Baselines}
+
+To evaluate the performance of different reconstruction approaches, we compare several existing models using a common evaluation framework.
+For these evaluations we use the existing evaluation code provided in the MapAnything repository\cite{mapnything_repo}
+as a baseline implementation to maintain a consistent setup.
+This code provides wrappers for running external models, allowing us to integrate and evaluate different reconstruction methods within a unified framework.
+The evaluated models include:
+\begin{itemize}
+\item DUSt3R
+\item POW3R
+\item POW3R BA
+\item VGGT
+\item $\pi^3$
+\item $\pi^3$X
+\item MapAnything
+\item Depth Anything 3
+\end{itemize}
+Additionally, COLMAP is included as a traditional Structure-from-Motion (SfM) and Multi-View Stereo (MVS) baseline for comparison.
+All models are provided rgb images of views and corresponding camera intrinsics as input.
+Some models can be provided extrinsics, but brief tests did not provide any meaningful improvement (in some cases the result was more inaccurate),
+so using them was excluded from our experiments.
+
+\subsubsection{Evaluation Metrics}
+
+The reconstructed results are evaluated in terms of both camera pose accuracy and geometric reconstruction accuracy.
+All evaluations are performed against the corresponding ground-truth data.
+
+To assess the accuracy of the estimated camera poses, we evaluate the relative rotation and relative translation direction errors with respect to the ground-truth camera poses.
+The errors are summarized using the following statistical metrics:
+\begin{itemize}
+\item Median
+\item Mean
+\item Root Mean Square Error (RMSE)
+\item 90th percentile (P90)
+\item 95th percentile (P95)
+\item Maximum error
+\item Area Under the Curve (AUC)
+\end{itemize}
+The AUC is computed using a threshold-based approach.
+First, the empirical recall is calculated from the sorted pose errors.
+The recall-versus-error curve is then integrated numerically using the trapezoidal rule, up to a predefined error threshold.
+The resulting area is normalized by the threshold, producing an AUC value in the range [0, 1], where 1 represents perfect performance.
+AUC is calculated separately for each predefined error threshold.
+
+These metrics provide complementary insights into the distribution of pose estimation errors, allowing us to evaluate both typical performance
+and the occurrence of larger deviations.
+
+To evaluate the geometric accuracy of the reconstructed point clouds, we measure their distance from the corresponding ground-truth point clouds.
+The following metrics are considered:
+\begin{itemize}
+\item Cloud-to-Cloud (C2C) distance: Using the implementation provided by CloudCompare\cite{cc}, we report the mean and standard deviation of the nearest neighbour distances between the reconstructed and ground-truth point clouds.
+\item Chamfer Distance: Measures the average symmetric nearest-neighbour distance between the reconstructed and ground-truth point clouds.
+\item Squared Chamfer Distance: Computes the Chamfer distance using squared nearest-neighbour distances, placing greater emphasis on larger deviations.
+\item Hausdorff Distance: Measures the maximum nearest-neighbour distance between the two point clouds, capturing the largest geometric discrepancy.
+\end{itemize}
+Together, these metrics provide a quantitative assessment of reconstruction quality, considering both overall geometric similarity and local reconstruction errors.
+
+\subsubsection{Aligning the reconstruction to the ground truth}\label{subsubsec:alignment}
+Since each reconstruction method produces results in its own global coordinate system, the resulting point clouds are not directly comparable to the ground-truth point clouds.
+Because of this, an alignment step is required before geometric evaluation can be performed.
+This alignment could be performed manually, but due to the number of models and scenes would be time-consuming and not very objective.
+We therefore implement an automated alignment procedure that uses the camera information provided by the reconstruction models whenever possible.
+
+The evaluation wrappers provided by the MapAnything repository expose several outputs for each reconstruction:
+\begin{itemize}
+\item pts3d: Global 3D point positions for each view.
+\item pts3d\_cam: 3D point positions expressed in the respective camera coordinate systems.
+\item cam\_trans: Global camera translations.
+\item cam\_quats: Global camera rotations represented as quaternions.
+\end{itemize}
+Depending on the model, these values are either provided directly by the model or computed by the corresponding wrapper.
+Based on the available information, we distinguish between different alignment approaches.
+\newline
+\newline
+\textbf{Alignment using camera poses}
+\newline
+
+When camera translations and rotations are available, we use them to construct the predicted camera-to-world transformation matrices.
+These matrices describe the position and orientation of each camera in the predicted global coordinate system.
+We then estimate a single global similarity transformation (Sim(3)) that maps the predicted coordinate system to the ground-truth coordinate system.
+This transformation accounts for differences in rotation, translation, and scale.
+
+We consider two approaches for estimating this transformation.
+
+The first approach, referred to as \textit{hybrid alignment}, uses both camera orientations and camera centres.
+First, the global rotation is estimated using all corresponding predicted and ground-truth camera orientations.
+For each camera, we calculate the relative rotation between orientations.
+These relative rotations are accumulated and projected onto the closest valid rotation matrix using singular value decomposition (SVD).
+This produces one global rotation that best represents the orientation differences across all cameras.
+With the rotation fixed, we subsequently estimate the global scale and translation by minimizing the squared distances between the transformed predicted camera centres
+and their corresponding ground-truth camera centres.
+Thus, rotation is determined exclusively from camera orientations, while scale and translation are determined from camera positions.
+
+The second approach uses an Umeyama-type least-squares similarity alignment based exclusively on the corresponding camera centres.
+In this case, rotation, scale, and translation are estimated simultaneously.
+The method minimizes the squared distances between corresponding predicted and ground-truth camera centres,
+using singular value decomposition to determine the optimal rotation and scale.
+
+Both approaches result in a single global transformation of the form
+\[
+    \mathbf{x}_{GT} = s\mathbf{R}_{align}\mathbf{x}_{pred} + \mathbf{t}_{align},
+\]
+where $s$ is the scale factor, $\mathbf{R}_{align}$ is the rotation matrix, and $\mathbf{t}_{align}$ is the translation vector.
+
+The estimated transformation is subsequently applied to the entire predicted point cloud, bringing the reconstruction into the ground-truth coordinate system,
+while retaining the innner geometry of the reconstruction.
+\newline
+\newline
+\textbf{Alignment using camera centres}
+\newline
+
+If cam\_trans and cam\_quats were not present, but both pts3d\_cam and pts3d are available, the camera-to-world transformations can be recovered from the corresponding 3D point maps.
+We achieve this by estimating a rigid transformation between the camera-space points (pts3d\_cam) and their corresponding world-space points (pts3d).
+This is done using a least-squares rigid alignment based on the Kabsch algorithm, which estimates the rotation and translation between the two point sets.
+Once the camera poses have been recovered, we can apply either of the previously described global Sim(3) alignment approaches.
+This allows us to align the reconstruction with the ground truth even when the model does not explicitly provide camera poses.
+\newline
+\newline
+\textbf{Alignment using point clouds only}
+\newline
+
+The most restrictive case occurs when only pts3d is available.
+In this situation, we have to rely more heavily on the ground-truth point clouds to align the reconstruction.
+Although this approach is less suitable for practical applications,
+we include it for illustrative purposes to investigate the reconstruction quality independently of the availability of camera information.
+
+The most restrictive case occurs when only pts3d is available.
+In this situation, we have to rely more heavily on the ground-truth point clouds to align the reconstruction.
+Although this approach is less suitable for practical applications, we include it for illustrative purposes to investigate the reconstruction quality independently
+of the availability of camera information.
+
+One particular challenge is determining the appropriate scale factor.
+Unlike the previous approaches, where scale can be estimated from corresponding camera positions,
+the scale cannot be reliably determined from the predicted point cloud alone without additional correspondences or assumptions.
+Furthermore, the different models produce reconstructions at considerably different scales.
+
+We therefore manually determine a scale factor for each reconstruction method.
+To establish a common metric scale, we use the dimensions of a crate that is present in most scenes in our dataset.
+Specifically, we manually select corresponding sides of the crate in the reconstructions and use their known dimensions from the ground truth
+to determine the required scaling factor.
+
+The resulting scaling factors are applied to the respective reconstructions and are presented in Table~\ref{tab:scale}.
+
+\begin{table}[h]
+    \caption{Scaling factors by method.}\label{tab:scale}
+    \centering
+    \begin{small}
+        \setlength{\tabcolsep}{4pt}
+        \begin{tabular}{lrcr}
+            \toprule
+            Method & scale \\
+            \midrule
+            MapAnything         &  750 \\
+            DepthAnything3      & 1200 \\
+            DUSt3R\footnotemark & 5500 \\
+            Pow3R               & 1240 \\
+            Pow3R-BA            & 2270 \\
+            $\pi^3$             &  980 \\
+            Pi3X                &  670 \\
+            VGGT                & 1400 \\
+            COLMAP              &    1 \\
+            \bottomrule
+        \end{tabular}
+    \end{small}
+\end{table}
+
+After applying the scale factor, we transform the reconstruction using the camera-to-world transformation of the reference (zeroth) camera.
+However, this transformation does not necessarily provide an accurate alignment with the ground truth.
+This is particularly noticeable for models such as $\pi^3$ and $\pi^3$X, which, by their nature,
+can produce reconstructions in coordinate systems that do not directly correspond to the physical scene.
+
+Consequently, an additional point-cloud registration step is required to obtain a more accurate alignment between the reconstruction and the ground truth.
+Before performing this registration, however, we first need to remove background noise and irrelevant geometry from the point clouds.
+We therefore investigate several approaches for point-cloud filtering.
+
+First, to remove unwanted background points from the reconstructed point cloud, a table-based Region of Interest (ROI) filtering approach was employed.
+We created a temporary low-resolution copy of the original full-resolution point cloud to reduce computational complexity during geometric analysis.
+The downsampled point cloud was then used to detect the tabletop by identifying its dominant planar surface.
+Based on the detected plane, the table's position and orientation were estimated to establish a local coordinate frame aligned with the tabletop.
+This coordinate frame was subsequently used to define a three-dimensional ROI encompassing the table and the desired surrounding region.
+Once the ROI boundaries were established, they were transformed into the original point cloud's coordinate system and applied to the full-resolution data.
+Points falling within the defined ROI were retained, while points outside the region were discarded.
+This worked well, but the dominant plane ended up being the ground below the table, which is the main part of the noise.
+
+To fix this issue, we introduced RGB-based colour identification as an initial step for table detection, before performing geometric analysis.
+Rather than detecting the tabletop solely through planar segmentation, the RGB information is first used to identify points with colour similar to the table surface.
+These table-coloured points are then considered during the subsequent analysis.
+As before, the point cloud is downsampled and a table-colour mask is created, identifying candidate points based on their RGB values.
+The spatial distribution of these candidates is then analysed to identify a spatially coherent region with an approximately rectangular shape (tabletop).
+Once the candidate region has been identified, RANSAC\cite{ransac} plane fitting is performed.
+The fitted plane is then used to estimate the tabletop's position, orientation and rectangular boundaries, defining the final three-dimensional geometric ROI.
+Similar to the previous approach, this ROI is subsequently applied to the original full-resolution point cloud rather than the downsampled analysis cloud.
+This approach detected the table correctly but since coordinate-based margins were used, the result ended up being cut off prematurely.
+%add picture TODO
+
+The final pipeline further refines the previous approach by combining colour-based candidate identification, RANSAC plane fitting, and region-growing segmentation
+to obtain a more accurate representation of the tabletop.
+Initially, RGB colour information is used to identify candidate points that are likely to belong to the table surface.
+These candidate points are then processed using RANSAC plane fitting to identify the dominant planar structure corresponding to the tabletop.
+The points supporting the fitted plane are used as tabletop seeds, which provide the starting points for a region-growing procedure.
+During region growing, neighbouring points are progressively added to the final boundary encompassing both the table and the items on it.
+In the final stage, this boundary is used together with height constraints to define a geometric mask, which is applied to the original full-resolution point cloud.
+Points satisfying both the boundary and height conditions are retained, while points outside the defined region are discarded.
+The resulting point cloud preserves the original spatial resolution and geometric detail while removing unwanted background points
+and isolating the region associated with the tabletop.
+This approach ended up being used to crop all the point clouds and let up proceed to the final part, point registration.
+%add picture TODO
+Point cloud registration is an important step in 3D reconstruction, as it establishes a common coordinate system between point clouds obtained from different viewpoints or
+reconstruction stages, in our case, this would be the Ground Truth cloud and the reconstruction.
+One of the most widely used approaches is the Iterative Closest Point (ICP) algorithm\cite{besl1992method},
+which iteratively estimates point correspondences based on nearest-neighbour distances and refines the rigid transformation between two point clouds.
+However, its performance depends strongly on the initial alignment and the quality of the established correspondences.
+To improve robustness against incorrect correspondences, Yang et al.\cite{yang2021teaser} introduced TEASER and TEASER++,
+which formulate registration as a robust estimation problem and provide certifiable solutions even in the presence of substantial correspondence outliers.
+Another approach is Fast Global Registration (FGR), proposed by Zhou et al. \cite{zhou2016fast},
+which jointly optimizes the alignment of partially overlapping surfaces and suppresses false correspondences without requiring an initial transformation.
+In contrast to these rigid registration methods, Coherent Point Drift (CPD) treats point-set alignment as a probabilistic density-estimation problem and supports
+both rigid and non-rigid transformations through an expectation-maximization framework\cite{myronenko2010point}.
+
+After all these steps, the point clouds are aligned, and we can compute all the desired metrics.
 
 \section{Blender}\label{sec:blender}
 
@@ -15,5 +250,3 @@ There will probably be more things, but currently I don't know.
 
 
 \section{Realisticity metrics}\label{sec:realisticity-metrics}
-
-Subject to change.
