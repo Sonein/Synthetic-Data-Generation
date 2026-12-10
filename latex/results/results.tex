@@ -1,3 +1,103 @@
 \chapter{Results}\label{ch:results}
 
-Self-explanatory that this will contain the results.
+\section{Transparent object multiview reconstruction}\label{sec:transparent-object-multiview-reconstruction}
+
+\begin{table}[h]
+    \caption{Number of input views, whether the method takes the camera intrinsics as input ($\checkmark$: yes, $\times$: no), and reconstruction time per
+    scene for each evaluated method.}\label{tab:runtime}
+    \centering
+    \begin{small}
+        \setlength{\tabcolsep}{4pt}
+        \begin{tabular}{lrcr}
+            \toprule
+            Method & views & intrinsics & time [s] \\
+            \midrule
+            MapAnything         & 25--30 & $\checkmark$ &  20.31 \\
+            DepthAnything3      & 25--30 & $\checkmark$ &  13.27 \\
+            DUSt3R\footnotemark & 20     & $\checkmark$ &  71.89 \\
+            Pow3R-BA            & 20     & $\checkmark$ &  63.24 \\
+            $\pi^3$             & 25--30 & $\times$     &  10.57 \\
+            Pi3X                & 25--30 & $\checkmark$ &  11.73 \\
+            VGGT                & 25--30 & $\times$     &  13.08 \\
+            COLMAP              & 25--30 & $\checkmark$ & 760.25 \\
+            \bottomrule
+        \end{tabular}
+    \end{small}
+\end{table}
+
+\begin{table}[h]
+    \caption{Relative camera pose errors over all camera pairs. For the rotation error (RRE) and the translation-direction error (RTDE) we report the median and mean in degrees and the AUC at a threshold of $10^\circ$. Best values in bold.}\label{tab:pose}
+    \centering
+    \begin{small}
+        \setlength{\tabcolsep}{3.5pt}
+        \begin{tabular}{lrrrrrr}
+            \toprule
+            & \multicolumn{3}{c}{RRE} & \multicolumn{3}{c}{RTDE} \\
+            \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+            Method & Med & Mean & AUC & Med & Mean & AUC \\
+            \midrule
+            DA3            & 1.49 & 1.54 & 0.847 & 1.90 & 2.21 & 0.782 \\
+            DUSt3R         & 2.60 & 2.96 & 0.713 & 8.88 & 12.31 & 0.268 \\
+            MA             & 4.14 & 5.76 & 0.547 & 7.04 & 10.53 & 0.327 \\
+            $\pi^3$        & 1.49 & 1.57 & 0.843 & 2.85 & 3.59 & 0.663 \\
+            Pi3X           & 1.82 & 1.91 & 0.810 & 2.57 & 3.19 & 0.698 \\
+            Pow3R-BA       & 2.52 & 2.74 & 0.728 & 8.25 & 11.38 & 0.282 \\
+            VGGT           & 1.21 & 1.28 & 0.872 & 2.63 & 3.27 & 0.688 \\
+            COLMAP         & \textbf{0.16} & \textbf{0.17} & \textbf{0.983} & \textbf{0.21} & \textbf{0.27} & \textbf{0.974} \\
+            \bottomrule
+        \end{tabular}
+    \end{small}
+\end{table}
+
+\begin{table}[h]
+    \caption{Global C2C distance averaged over both directions in millimetres between the reconstruction and the ground truth, before and after ICP alignment.}\label{tab:global}
+    \centering
+    \begin{small}
+        \begin{tabular}{lrrrr}
+            \toprule
+            & \multicolumn{2}{c}{before ICP} & \multicolumn{2}{c}{after ICP} \\
+            \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+            Method & mean & std & mean & std \\
+            \midrule
+            DepthAnything3   & \textbf{10.90} & 12.07 &  6.70 &   9.70 \\
+            DUSt3R           & 41.17 &  37.26 & 22.79 &  30.96 \\
+            MapAnything      &  51.09 & 114.44 & 55.88 & 103.53 \\
+            $\pi^3$          &  22.19 &  17.12 & 6.42 & 9.38 \\
+            Pi3X             & 10.97 & \textbf{11.13} & \textbf{5.80} & \textbf{8.43} \\
+            Pow3R-BA         &  37.20 &  28.30 & 12.79 &  19.51 \\
+            VGGT             &  25.97 &  36.29 & 13.05 &  28.96 \\
+            COLMAP           &  15.48 &  27.27 & 15.44 &  27.33 \\
+            \bottomrule
+        \end{tabular}
+    \end{small}
+\end{table}
+
+\begin{table}[h]
+    \caption{Chamfer L2 distance in millimetres on the transparent objects: mean, min and max over the set of 11 scenes, for the reconstructions from the views of Cam0 and Cam1.}\label{tab:perscene_combined}
+    \centering
+    \begin{small}
+        \begin{tabular}{llrrr}
+            \toprule
+            Method & Camera & Mean & Min & Max \\
+            \midrule
+            \multirow{2}{*}{DepthAnything3} & Cam0 & 26.16 & 13.28 &  36.42 \\
+            & Cam1 & 25.41 & 13.58 &  41.41 \\
+            \midrule
+            \multirow{2}{*}{$\pi^3$}        & Cam0 & 17.42 & 11.35 &  28.63 \\
+            & Cam1 & 21.00 & 15.19 &  27.91 \\
+            \midrule
+            \multirow{2}{*}{Pi3X}           & Cam0 & 25.93 & 14.14 &  42.12 \\
+            & Cam1 & 21.22 &  9.25 &  31.39 \\
+            \midrule
+            \multirow{2}{*}{Pow3R-BA}       & Cam0 & 38.99 & 17.65 & 115.67 \\
+            & Cam1 & 40.51 & 20.03 &  87.77 \\
+            \midrule
+            \multirow{2}{*}{VGGT}           & Cam0 & 45.27 & 34.34 &  77.07 \\
+            & Cam1 & 35.19 & 20.31 &  65.83 \\
+            \midrule
+            \multirow{2}{*}{COLMAP}         & Cam0 & 17.57 &  9.97 &  27.26 \\
+            & Cam1 & 16.96 &  8.45 &  26.08 \\
+            \bottomrule
+        \end{tabular}
+    \end{small}
+\end{table}

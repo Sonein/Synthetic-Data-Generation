@@ -6,7 +6,29 @@ Transparent objects pose a lot of issues for reconstruction models and scanners.
 Due to them being transparent, it is very difficult to estimate depth when transparent objects are present, as well as making it difficult to scan and reconstruct them.
 
 \subsection{Dataset}\label{subsec:dataset}
-%TODO
+\begin{table}[h]
+\caption{Composition of the scenes. Placeholder values.}\label{tab:scenes}
+\centering
+\begin{small}
+\begin{tabular}{lrrrc}
+  \toprule
+  Scene & poses & objects & transp. & bin \\
+  \midrule
+  0 & 25(50) & 20 & 7 & yes \\
+  1 & 25(50) & 10 & 3 & yes \\
+  2 & 25(50) & 11 & 4 & yes \\
+  3 & 25(50) & 6 & 3 & yes \\
+  4 & 25(50) & 8 & 4 & yes \\
+  5 & 25(50) & 11 & 3 & yes \\
+  8 & 27(54) & 13 & 6 & no  \\
+  10 & 29(58?57) & 20 & 5 & yes  \\
+  11 & 30(60) & 17 & 5 & yes  \\
+  12 & 30(60) & 14 & 4 & no  \\
+  13 & 25(50) & 19 & 8 & yes  \\
+  \bottomrule
+\end{tabular}
+\end{small}
+\end{table}
 
 \subsection{The accuracy of the 3D reconstruction}\label{subsec:using-the-mapanything-repository}
 
