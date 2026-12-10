@@ -32,7 +32,14 @@ May 2026: preparations for the Project Seminar Presentation
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+July - November 2026: Working on a VISAPP 2027 paper with Lukas Gajdosech, Martin Madaras and Viktor Kocur - Multi-View Surface Reconstruction of Transparent Objects from RGB
+Images in Industrial Settings
 
+December 2026: Adding all data and research conducted from this paper to the diploma thesis
+
+January 2027: Exploring Robot Picking for evaluation of 3D reconstructions
+
+February - May 2027: Finalizing work
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -41,6 +48,8 @@ Relevant literature:
 https://www.semanticscholar.org/paper/Automated-3D-Dataset-Generation-for-Arbitrary-Schulz-Hempel/83f9d58116e5f820e49c55afb37bedebf3047e74
 
 https://davinci.fmph.uniba.sk/~kubirita1/Bachelor_Thesis.pdf (accessed on 15.5.2026)
+
+rest can be found in latex/references.bib
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
