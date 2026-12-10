@@ -32,13 +32,7 @@ May 2026: preparations for the Project Seminar Presentation
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-By August 2026 we want to have chosen an environment (Blender or Unreal Engine) for scattering of the objects. 
-We will be conducting the generation of the final images (data) in this environment.
 
-By December 2026 we want to have the dataset generation pipeline ready.
-
-To test this data we could either test the similarity of individual images with reality, 
-or we could create a small dataset and train some small models on it and use them for object detection on real images.
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -47,3 +41,7 @@ Relevant literature:
 https://www.semanticscholar.org/paper/Automated-3D-Dataset-Generation-for-Arbitrary-Schulz-Hempel/83f9d58116e5f820e49c55afb37bedebf3047e74
 
 https://davinci.fmph.uniba.sk/~kubirita1/Bachelor_Thesis.pdf (accessed on 15.5.2026)
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Scripts: (https://github.com/Sonein/transparent-reconstructon)
