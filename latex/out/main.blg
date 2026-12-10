@@ -3,44 +3,47 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: plain.bst
 Database file #1: references.bib
-You've used 2 entries,
+Warning--to sort, need author or key in mapnything_repo
+Warning--to sort, need author or key in cc
+You've used 41 entries,
             2118 wiz_defined-function locations,
-            506 strings with 4248 characters,
-and the built_in function-call counts, 531 in all, are:
-= -- 48
-> -- 31
-< -- 0
-+ -- 12
-- -- 10
-* -- 31
-:= -- 105
-add.period$ -- 6
-call.type$ -- 2
-change.case$ -- 11
+            677 strings with 11177 characters,
+and the built_in function-call counts, 16303 in all, are:
+= -- 1436
+> -- 1133
+< -- 10
++ -- 448
+- -- 406
+* -- 1141
+:= -- 2698
+add.period$ -- 118
+call.type$ -- 41
+change.case$ -- 326
 chr.to.int$ -- 0
-cite$ -- 2
-duplicate$ -- 20
-empty$ -- 35
-format.name$ -- 10
-if$ -- 102
+cite$ -- 43
+duplicate$ -- 593
+empty$ -- 1128
+format.name$ -- 406
+if$ -- 3377
 int.to.chr$ -- 0
-int.to.str$ -- 2
-missing$ -- 2
-newline$ -- 13
-num.names$ -- 4
-pop$ -- 11
+int.to.str$ -- 41
+missing$ -- 35
+newline$ -- 202
+num.names$ -- 78
+pop$ -- 443
 preamble$ -- 1
-purify$ -- 9
+purify$ -- 285
 quote$ -- 0
-skip$ -- 15
+skip$ -- 448
 stack$ -- 0
-substring$ -- 10
-swap$ -- 2
-text.length$ -- 0
+substring$ -- 561
+swap$ -- 171
+text.length$ -- 10
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 8
-warning$ -- 0
-while$ -- 4
-width$ -- 3
-write$ -- 22
+type$ -- 164
+warning$ -- 2
+while$ -- 105
+width$ -- 43
+write$ -- 410
+(There were 2 warnings)

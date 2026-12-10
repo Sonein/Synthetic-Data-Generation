@@ -1,4 +1,154 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
+
+\bibitem{cc}
+Cloudcompare.
+\newblock Accessed on: 9.12.2026.
+
+\bibitem{mapnything_repo}
+facebookresearch/map-anything, 2026.
+\newblock Accessed on: 8.12.2026.
+
+\bibitem{ransac}
+Fischler~M. A. and Bolles~R. C.
+\newblock Random sample consensus: a paradigm for model fitting with
+  applications to image analysis and automated cartography.
+\newblock {\em Commun. ACM}, page 381–395, 1981.
+
+\bibitem{myronenko2010point}
+Myronenko A. and Song X.
+\newblock Point set registration: Coherent point drift.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  pages 2262--2275, 2010.
+
+\bibitem{li2023inverse}
+Li~C., Ngo~T. T., and Nagahara H.
+\newblock Inverse rendering of translucent objects using physical and neural
+  renderers.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, pages 12510--12520, 2023.
+
+\bibitem{must3r_cvpr25}
+Yohann Cabon, Lucas Stoffl, Leonid Antsfeld, Gabriela Csurka, Boris
+  Chidlovskii, Jerome Revaud, and Vincent Leroy.
+\newblock Must3r: Multi-view network for stereo 3d reconstruction.
+\newblock In {\em CVPR}, 2025.
+
+\bibitem{detone2018superpoint}
+DeTone D., Malisiewicz T., and Rabinovich A.
+\newblock Superpoint: Self-supervised interest point detection and description.
+\newblock In {\em CVPR Workshops}, 2018.
+
+\bibitem{nordstrom2026loma}
+Nordström D., Edstedt J., Bökman G., Astermark J., Heyden A., Larsson V.,
+  Wadenbäck M., Felsberg M., and Kahl F.
+\newblock Loma: Local feature matching revisited.
+\newblock In {\em Proceedings of the European Conference on Computer Vision
+  (ECCV)}, 2026.
+
+\bibitem{duisterhof2025mastrsfm}
+Bardienus~Pieter Duisterhof, Lojze Zust, Philippe Weinzaepfel, Vincent Leroy,
+  Yohann Cabon, and Jerome Revaud.
+\newblock {MAS}t3r-sfm: a fully-integrated solution for unconstrained
+  structure-from-motion.
+\newblock In {\em International Conference on 3D Vision 2025}, 2025.
+
+\bibitem{fast}
+Rosten E. and Drummond T.
+\newblock Fusing points and lines for high performance tracking.
+\newblock In {\em Tenth IEEE International Conference on Computer Vision
+  (ICCV'05) Volume 1}, pages 1508--1515 Vol. 2, 2005.
+
+\bibitem{orb}
+Rublee E., Rabaud V., Konolige K., and Bradski G.
+\newblock Orb: An efficient alternative to sift or surf.
+\newblock In {\em 2011 International Conference on Computer Vision}, 2011.
+
+\bibitem{bundle_adjustment}
+Triggs B.and McLauchlan~P. F., Hartley~R. I., and Fitzgibbon~A. W.
+\newblock Bundle adjustment --- a modern synthesis.
+\newblock In {\em Vision Algorithms: Theory and Practice}, pages 298--372,
+  2000.
+
+\bibitem{lowe2004sift}
+Lowe~D. G.
+\newblock Distinctive image features from scale-invariant keypoints.
+\newblock {\em International Journal of Computer Vision}, 2004.
+
+\bibitem{depthanything3}
+Lin H., Chen S., Liew~J. H., Chen~D. Y., Li~Z., Shi G., Feng J., and Kang B.
+\newblock Depth anything 3: recovering the visual space from any views.
+\newblock {\em arXiv preprint arXiv:2511.10647}, 2025.
+
+\bibitem{wen2025layereddepth}
+Wen H., Zuo Y., Subramanian V., Chen P., and Deng J.
+\newblock Seeing and seeing through the glass: Real and synthetic data for
+  multi-layer depth estimation.
+\newblock {\em arXiv preprint arXiv:2503.11633}, 2025.
+
+\bibitem{yang2021teaser}
+Yang H., Shi J., and Carlone L.
+\newblock Teaser: Fast and certifiable point cloud registration.
+\newblock {\em IEEE Transactions on Robotics}, pages 314--333, 2021.
+
+\bibitem{besl1992method}
+Besl~P. J. and McKay~N. D.
+\newblock A method for registration of 3-d shapes.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  pages 239--256, 1992.
+
+\bibitem{Edstedt_2024roma}
+Edstedt J., Sun Q., Bökman G., Wadenbäck M., and Felsberg M.
+\newblock Roma: Robust dense feature matching.
+\newblock In {\em 2024 IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}. IEEE, 2024.
+
+\bibitem{sun2021loftr}
+Sun J., Shen Z., Wang Y., Bao H., and Zhou X.
+\newblock {LoFTR}: Detector-free local feature matching with transformers.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR)}, 2021.
+
+\bibitem{tyszkiewicz2020disk}
+Tyszkiewicz~M. J., Fua P., and Trulls E.
+\newblock Disk: Learning local features with policy gradient, 2020.
+
+\bibitem{wang2025vggt}
+Wang J., Chen M., Karaev N., Vedaldi A., Rupprecht C., and Novotny D.
+\newblock Vggt: Visual geometry grounded transformer.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, 2025.
+
+\bibitem{greff2022kubricscalabledatasetgenerator}
+Greff K., Belletti F., Beyer L., Doersch C., Du~Y., Duckworth D., Fleet~D. J.,
+  Gnanapragasam D., Golemo F., Herrmann C., Kipf T., Kundu A., Lagun D.,
+  Laradji I., Hsueh-Ti, Liu, Meyer H., Miao Y., Nowrouzezahrai D., Oztireli C.,
+  Pot E., Radwan N., Rebain D., Sabour S., Sajjadi M.~S. M., Sela M., Sitzmann
+  V., Stone A., Sun D., Vora S., Wang Z., Wu~T., Yi~K. M., Zhong F., and
+  Tagliasacchi A.
+\newblock Kubric: A scalable dataset generator, 2022.
+
+\bibitem{schoenberger2016mvs}
+Sch\"{o}nberger~J. L., Zheng E., Pollefeys M., and Frahm J.
+\newblock Pixelwise view selection for unstructured multi-view stereo.
+\newblock In {\em European Conference on Computer Vision (ECCV)}, 2016.
+
+\bibitem{schoenberger2016sfm}
+Sch\"{o}nberger~J. L. and Frahm J.
+\newblock Structure-from-motion revisited.
+\newblock In {\em Conference on Computer Vision and Pattern Recognition
+  (CVPR)}, 2016.
+
+\bibitem{brief}
+Calonder M., Lepetit V., Strecha C., and Fua P.
+\newblock {BRIEF:} binary robust independent elementary features.
+\newblock In {\em Computer Vision - {ECCV} 2010, 11th European Conference on
+  Computer Vision, Heraklion, Crete, Greece, September 5-11, 2010, Proceedings,
+  Part {IV}}, pages 778--792, 2010.
+
+\bibitem{denninger2019blenderproc}
+Denninger M., Sundermeyer M., Winkelbauer D., Zidan Y., Olefir D., Elbadrawy
+  M., Lodhi A., and Katam H.
+\newblock Blenderproc, 2019.
 
 \bibitem{kibbaka}
 Kubirita M. and Gajdošech L.
@@ -6,9 +156,82 @@ Kubirita M. and Gajdošech L.
   translucent objects.
 \newblock {\em Bachelors Thesis}, 2024.
 
+\bibitem{keetha2026mapanything}
+Keetha N., M\"{u}ller N., Sch\"{o}nberger J., Porzi L., Zhang Y., Fischer T.,
+  Knapitsch A., Zauss D., Weber E., Antunes N., Luiten J., Lopez-Antequera M.,
+  Bul\`{o}~S. R., Richardt C., Ramanan D., Scherer S., and Kontschieder P.
+\newblock {MapAnything}: Universal feed-forward metric {3D} reconstruction.
+\newblock In {\em International Conference on 3D Vision (3DV)}, 2026.
+
+\bibitem{morrical2021nvisii}
+Morrical N., Tremblay J., Lin Y., Tyree S., Birchfield S., Pascucci V., and
+  Wald I.
+\newblock {NViSII}: A scriptable tool for photorealistic image generation.
+\newblock In {\em ICLR Workshop on Synthetic Data Generation}, 2021.
+
+\bibitem{lindenberger2023lightglue}
+Lindenberger P., Sarlin P., and Pollefeys M.
+\newblock {LightGlue}: Local feature matching at light speed.
+\newblock In {\em Proceedings of the IEEE/CVF International Conference on
+  Computer Vision (ICCV)}, 2023.
+
+\bibitem{sarlin2020superglue}
+Sarlin P., DeTone D., Malisiewicz T., and Rabinovich A.
+\newblock Superglue: Learning feature matching with graph neural networks.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR)}, 2020.
+
 \bibitem{article}
-Paul Schulz, Thorsten Hempel, and Ayoub Al-Hamadi.
+Schulz P., Hempel T., and Al-Hamadi A.
 \newblock Automated 3d dataset generation for arbitrary objects.
 \newblock {\em IEEE Access}, 2025.
+
+\bibitem{zhou2016fast}
+Zhou Q., Park J., and Koltun V.
+\newblock Fast global registration.
+\newblock In {\em Computer Vision -- ECCV 2016}, pages 766--782, 2016.
+
+\bibitem{leroy2024mast3r}
+Leroy V., Cabon Y., and Revaud J.
+\newblock Grounding image matching in 3d with mast3r.
+\newblock In {\em European Conference on Computer Vision (ECCV)}, 2024.
+
+\bibitem{pow3r_cvpr25}
+Jang W., Weinzaepfel P., Leroy V., Agapito L., and Revaud J.
+\newblock Pow3r: Empowering unconstrained 3d reconstruction with camera and
+  scene priors.
+\newblock In {\em CVPR}, 2025.
+
+\bibitem{wang20243d}
+Hengyi Wang and Lourdes Agapito.
+\newblock 3d reconstruction with spatial memory.
+\newblock {\em arXiv preprint arXiv:2408.16061}, 2024.
+
+\bibitem{dust3r_cvpr24}
+Shuzhe Wang, Vincent Leroy, Yohann Cabon, Boris Chidlovskii, and Jerome Revaud.
+\newblock Dust3r: Geometric 3d vision made easy.
+\newblock In {\em CVPR}, 2024.
+
+\bibitem{chen1992object}
+Chen Y. and Medioni G.
+\newblock Object modelling by registration of multiple range images.
+\newblock {\em Image and Vision Computing}, pages 145--155, 1992.
+
+\bibitem{mvs}
+Furukawa Y. and Ponce J.
+\newblock Accurate, dense, and robust multiview stereopsis.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  2010.
+
+\bibitem{wang2025pi}
+Wang Y., Zhou J., Zhu H., Chang W., Zhou Y., Li~Z., Chen J., Pang J., Shen C.,
+  and He~T.
+\newblock $\pi^3$: Permutation-equivariant visual geometry learning.
+\newblock {\em arXiv preprint arXiv:2507.13347}, 2025.
+
+\bibitem{li2020lookingglassneural3d}
+Li~Z., Yeh Y., and Chandraker M.
+\newblock Through the looking glass: Neural 3d reconstruction of transparent
+  shapes, 2020.
 
 \end{thebibliography}
