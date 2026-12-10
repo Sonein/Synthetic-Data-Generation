@@ -6,7 +6,12 @@ Supervisor: doc. RNDr. Martin Madaras, PhD. (https://dai.fmph.uniba.sk/w/Martin_
 In this project we focus on expanding a previous work regarding synthetic data generation.
 The previous works focused on arbitrary non-transparent objects and transparent objects.
 Our goal is to expand these works by intoducing generation of deformable transparent objects.
-At the minimum we seek to propose a pipeline that takes parameters as input and outputs a realistic rendition of a conweyor belt with crushed up plastic bottles.
+At the minimum we seek to propose a pipeline that takes parameters as input and outputs a realistic rendition of a conweyor belt with crushed up plastic bottles.(old)
+
+Currently the whole work focuses on different experiments with transparent objects as a whole.
+We explore multiview reconstruction and how it behaves towards transparent objects.
+We then take these reconstructions and use them to train robots to try and pick these objects based on these reconstructions.
+And we also explore the synthesis of transparent deformable data.
 
 During the whole time  we had project seminars where we discussed the progress.
 
