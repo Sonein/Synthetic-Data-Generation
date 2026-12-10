@@ -1,8 +1,13 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Scaling factors by method.}}{16}{table.caption.20}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Composition of the scenes. Placeholder values.}}{11}{table.caption.17}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Scaling factors by method.}}{16}{table.caption.21}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Number of input views, whether the method takes the camera intrinsics as input ($\text {$\mathsurround \z@ \mathchar "458$}$: yes, $\times $: no), and reconstruction time per scene for each evaluated method.}}{21}{table.caption.22}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Relative camera pose errors over all camera pairs. For the rotation error (RRE) and the translation-direction error (RTDE) we report the median and mean in degrees and the AUC at a threshold of $10^\circ $. Best values in bold.}}{21}{table.caption.23}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Global C2C distance averaged over both directions in millimetres between the reconstruction and the ground truth, before and after ICP alignment.}}{22}{table.caption.24}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Chamfer L2 distance in millimetres on the transparent objects: mean, min and max over the set of 11 scenes, for the reconstructions from the views of Cam0 and Cam1.}}{22}{table.caption.25}%
 \addvspace {10\p@ }
