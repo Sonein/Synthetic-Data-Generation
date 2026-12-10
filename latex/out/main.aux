@@ -71,7 +71,6 @@
 \citation{kibbaka}
 \@writefile{toc}{\contentsline {section}{\numberline {2.2}Implementation Problems}{10}{section.2.2}\protected@file@percent }
 \newlabel{sec:implementation-problems}{{2.2}{10}{Implementation Problems}{section.2.2}{}}
-\citation{mapnything_repo}
 \@writefile{toc}{\contentsline {chapter}{\numberline {3}Methodology}{11}{chapter.3}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
@@ -80,16 +79,19 @@
 \newlabel{sec:multiview-3d-reconstruction-of-transparent-objects}{{3.1}{11}{Multiview 3D Reconstruction of Transparent Objects}{section.3.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1.1}Dataset}{11}{subsection.3.1.1}\protected@file@percent }
 \newlabel{subsec:dataset}{{3.1.1}{11}{Dataset}{subsection.3.1.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.1}{\ignorespaces Composition of the scenes. Placeholder values.}}{11}{table.caption.17}\protected@file@percent }
+\newlabel{tab:scenes}{{3.1}{11}{Composition of the scenes. Placeholder values}{table.caption.17}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1.2}The accuracy of the 3D reconstruction}{11}{subsection.3.1.2}\protected@file@percent }
 \newlabel{subsec:using-the-mapanything-repository}{{3.1.2}{11}{The accuracy of the 3D reconstruction}{subsection.3.1.2}{}}
-\@writefile{toc}{\contentsline {subsubsection}{Models and Baselines}{11}{section*.17}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{Evaluation Metrics}{12}{section*.18}\protected@file@percent }
+\citation{mapnything_repo}
+\@writefile{toc}{\contentsline {subsubsection}{Models and Baselines}{12}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Evaluation Metrics}{12}{section*.19}\protected@file@percent }
 \citation{cc}
-\@writefile{toc}{\contentsline {subsubsection}{Aligning the reconstruction to the ground truth}{13}{section*.19}\protected@file@percent }
-\newlabel{subsubsec:alignment}{{3.1.2}{13}{Aligning the reconstruction to the ground truth}{section*.19}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Aligning the reconstruction to the ground truth}{14}{section*.20}\protected@file@percent }
+\newlabel{subsubsec:alignment}{{3.1.2}{14}{Aligning the reconstruction to the ground truth}{section*.20}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.2}{\ignorespaces Scaling factors by method.}}{16}{table.caption.21}\protected@file@percent }
+\newlabel{tab:scale}{{3.2}{16}{Scaling factors by method}{table.caption.21}{}}
 \citation{ransac}
-\@writefile{lot}{\contentsline {table}{\numberline {3.1}{\ignorespaces Scaling factors by method.}}{16}{table.caption.20}\protected@file@percent }
-\newlabel{tab:scale}{{3.1}{16}{Scaling factors by method}{table.caption.20}{}}
 \citation{besl1992method}
 \citation{yang2021teaser}
 \citation{zhou2016fast}
@@ -134,10 +136,20 @@
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
 \newlabel{ch:results}{{6}{21}{Results}{chapter.6}{}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {7}Conclusion}{22}{chapter.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Transparent object multiview reconstruction}{21}{section.6.1}\protected@file@percent }
+\newlabel{sec:transparent-object-multiview-reconstruction}{{6.1}{21}{Transparent object multiview reconstruction}{section.6.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Number of input views, whether the method takes the camera intrinsics as input ($\text  {$\mathsurround \z@ \mathchar "458$}$: yes, $\times $: no), and reconstruction time per scene for each evaluated method.}}{21}{table.caption.22}\protected@file@percent }
+\newlabel{tab:runtime}{{6.1}{21}{Number of input views, whether the method takes the camera intrinsics as input ($\checkmark $: yes, $\times $: no), and reconstruction time per scene for each evaluated method}{table.caption.22}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.2}{\ignorespaces Relative camera pose errors over all camera pairs. For the rotation error (RRE) and the translation-direction error (RTDE) we report the median and mean in degrees and the AUC at a threshold of $10^\circ $. Best values in bold.}}{21}{table.caption.23}\protected@file@percent }
+\newlabel{tab:pose}{{6.2}{21}{Relative camera pose errors over all camera pairs. For the rotation error (RRE) and the translation-direction error (RTDE) we report the median and mean in degrees and the AUC at a threshold of $10^\circ $. Best values in bold}{table.caption.23}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.3}{\ignorespaces Global C2C distance averaged over both directions in millimetres between the reconstruction and the ground truth, before and after ICP alignment.}}{22}{table.caption.24}\protected@file@percent }
+\newlabel{tab:global}{{6.3}{22}{Global C2C distance averaged over both directions in millimetres between the reconstruction and the ground truth, before and after ICP alignment}{table.caption.24}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.4}{\ignorespaces Chamfer L2 distance in millimetres on the transparent objects: mean, min and max over the set of 11 scenes, for the reconstructions from the views of Cam0 and Cam1.}}{22}{table.caption.25}\protected@file@percent }
+\newlabel{tab:perscene_combined}{{6.4}{22}{Chamfer L2 distance in millimetres on the transparent objects: mean, min and max over the set of 11 scenes, for the reconstructions from the views of Cam0 and Cam1}{table.caption.25}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {7}Conclusion}{23}{chapter.7}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{ch:conclusion}{{7}{22}{Conclusion}{chapter.7}{}}
+\newlabel{ch:conclusion}{{7}{23}{Conclusion}{chapter.7}{}}
 \citation{*}
 \bibstyle{plain}
 \bibdata{references}
@@ -183,4 +195,4 @@
 \bibcite{wang2025pi}{{40}{}{{}}{{}}}
 \bibcite{li2020lookingglassneural3d}{{41}{}{{}}{{}}}
 \providecommand\NAT@force@numbers{}\NAT@force@numbers
-\gdef \@abspage@last{42}
+\gdef \@abspage@last{43}

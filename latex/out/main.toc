@@ -12,9 +12,9 @@
 \contentsline {section}{\numberline {3.1}Multiview 3D Reconstruction of Transparent Objects}{11}{section.3.1}%
 \contentsline {subsection}{\numberline {3.1.1}Dataset}{11}{subsection.3.1.1}%
 \contentsline {subsection}{\numberline {3.1.2}The accuracy of the 3D reconstruction}{11}{subsection.3.1.2}%
-\contentsline {subsubsection}{Models and Baselines}{11}{section*.17}%
-\contentsline {subsubsection}{Evaluation Metrics}{12}{section*.18}%
-\contentsline {subsubsection}{Aligning the reconstruction to the ground truth}{13}{section*.19}%
+\contentsline {subsubsection}{Models and Baselines}{12}{section*.18}%
+\contentsline {subsubsection}{Evaluation Metrics}{12}{section*.19}%
+\contentsline {subsubsection}{Aligning the reconstruction to the ground truth}{14}{section*.20}%
 \contentsline {section}{\numberline {3.2}Blender}{18}{section.3.2}%
 \contentsline {subsection}{\numberline {3.2.1}Rendering Engine}{18}{subsection.3.2.1}%
 \contentsline {subsection}{\numberline {3.2.2}Scripting}{18}{subsection.3.2.2}%
@@ -32,4 +32,5 @@
 \contentsline {section}{\numberline {5.2}Dataset Creation}{20}{section.5.2}%
 \contentsline {section}{\numberline {5.3}Dataset Testing}{20}{section.5.3}%
 \contentsline {chapter}{\numberline {6}Results}{21}{chapter.6}%
-\contentsline {chapter}{\numberline {7}Conclusion}{22}{chapter.7}%
+\contentsline {section}{\numberline {6.1}Transparent object multiview reconstruction}{21}{section.6.1}%
+\contentsline {chapter}{\numberline {7}Conclusion}{23}{chapter.7}%
